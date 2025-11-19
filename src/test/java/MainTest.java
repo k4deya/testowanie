@@ -28,10 +28,10 @@ public class MainTest {
     @Test
     @DisplayName("znajduje liczbe w wyrazie")
     public void szukanieInta(){
-        String wyraz = "1abc2";
+        String wyraz = "treb7uchet";
 
         int wynik = Main.liczba(wyraz);
 
-        Assertions.assertEquals(12, wynik);
+        Assertions.assertEquals(77, wynik);
     }
 }
