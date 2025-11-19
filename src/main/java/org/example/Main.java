@@ -10,21 +10,24 @@ public class Main {
     }
 
     public static int liczba(String slowo) {
-        char pierwszy;
-        char ostatni;
-        char[] charArray = slowo.toCharArray();
+        char pierwszy = '0';
+        char ostatni = '0';
+
         for (int i = 0; i < slowo.length(); i++) {
-            if (charArray[i] == '0' || charArray[i] == '1' || charArray[i] == '2' || charArray[i] == '3' || charArray[i] == '4' || charArray[i] == '5' || charArray[i] == '6' || charArray[i] == '7' || charArray[i] == '8' || charArray[i] == '9') {
-                pierwszy = charArray[i];
+            if (Character.isDigit(slowo.charAt(i))) {
+                pierwszy = slowo.charAt(i);
+                break;
             }
-            break;
         }
-        for (int i = slowo.length(); i >= 0; i--) {
-            if (charArray[i] == '0' || charArray[i] == '1' || charArray[i] == '2' || charArray[i] == '3' || charArray[i] == '4' || charArray[i] == '5' || charArray[i] == '6' || charArray[i] == '7' || charArray[i] == '8' || charArray[i] == '9') {
-                ostatni = charArray[i];
+
+        for (int i = slowo.length() - 1; i >= 0; i--) {
+            if (Character.isDigit(slowo.charAt(i))) {
+                ostatni = slowo.charAt(i);
+                break;
             }
-            break;
         }
-        return 
+
+        return Integer.parseInt("" + pierwszy + ostatni);
     }
+
 }

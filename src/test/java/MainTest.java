@@ -24,4 +24,14 @@ public class MainTest {
 
         Assertions.assertEquals(10, wynik);
     }
+
+    @Test
+    @DisplayName("znajduje liczbe w wyrazie")
+    public void szukanieInta(){
+        String wyraz = "1abc2";
+
+        int wynik = Main.liczba(wyraz);
+
+        Assertions.assertEquals(12, wynik);
+    }
 }
