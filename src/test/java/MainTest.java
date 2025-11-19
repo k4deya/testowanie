@@ -34,4 +34,12 @@ public class MainTest {
 
         Assertions.assertEquals(77, wynik);
     }
+
+    @Test
+    @DisplayName("Oblicza sumę cyfr w wyrazie")
+    public void sumaWPliku(){
+        int wynik = Main.sumaWPliku();
+
+        Assertions.assertEquals(54605, wynik);
+    }
 }

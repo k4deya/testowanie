@@ -1,9 +1,10 @@
 package org.example;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
 public class Main {
-    public static void main(String[] args) {
-        System.out.println("Hello world!");
-    }
 
     public static int suma(int a, int b) {
         return a + b;
@@ -29,5 +30,23 @@ public class Main {
 
         return Integer.parseInt("" + pierwszy + ostatni);
     }
+    public static int sumaWPliku() {
+        File file = new File("txt.txt");
+        int suma = 0;
 
+        try (Scanner scanner = new Scanner(file)) {
+            while (scanner.hasNextLine()) {
+                String linia = scanner.nextLine();
+
+                for (char c : linia.toCharArray()) {
+                    if (Character.isDigit(c)) {
+                        suma += Character.getNumericValue(c);
+                    }
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Coś nie tak z plikiem");
+        }
+        return suma;
+    }
 }
