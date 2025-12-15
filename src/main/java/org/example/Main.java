@@ -2,13 +2,23 @@ package org.example;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
 
     public static int suma(int a, int b) {
         return a + b;
     }
+
+    private static final Map<String, Integer> SLOWA = Map.of(
+            "one", 1, "two", 2, "three", 3,
+            "four", 4, "five", 5, "six", 6,
+            "seven", 7, "eight", 8, "nine", 9
+    );
 
     public static int liczba(String slowo) {
         char pierwszy = '0';
@@ -38,11 +48,7 @@ public class Main {
             while (scanner.hasNextLine()) {
                 String linia = scanner.nextLine();
 
-                for (char c : linia.toCharArray()) {
-                    if (Character.isDigit(c)) {
-                        suma += Character.getNumericValue(c);
-                    }
-                }
+                suma += liczba(linia);
             }
         } catch (FileNotFoundException e) {
             System.out.println("Coś nie tak z plikiem");
